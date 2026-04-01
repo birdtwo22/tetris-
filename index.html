@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Premium Neon Tetris</title>
+  <meta name="description" content="모던 네온 스타일의 프리미엄 테트리스 웹 게임">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Animated Orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="grain-overlay"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header neon-text">
+      <h1>TETRIS</h1>
+    </header>
+
+    <!-- Main Game Area -->
+    <div class="game-wrapper">
+      
+      <!-- Stats Panel Left -->
+      <aside class="panel stats-panel glass-panel">
+        <div class="stat-box">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="score">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">LINES</span>
+          <span class="stat-value" id="lines">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">LEVEL</span>
+          <span class="stat-value" id="level">1</span>
+        </div>
+      </aside>
+
+      <!-- Game Board -->
+      <div class="board-container glass-panel">
+        <canvas id="tetris-canvas" width="300" height="600"></canvas>
+        <div class="game-over-screen" id="game-over" style="display: none;">
+          <h2 class="neon-text-red">GAME OVER</h2>
+          <p>FINAL SCORE: <span id="final-score">0</span></p>
+          <button id="restart-btn" class="btn-primary">
+            <iconify-icon icon="solar:restart-linear" width="20"></iconify-icon> PLAY AGAIN
+          </button>
+        </div>
+        
+        <div class="start-screen" id="start-screen">
+          <h2 class="neon-text">READY?</h2>
+          <p>Use arrow keys or touch controls</p>
+          <button id="start-btn" class="btn-primary">
+            <iconify-icon icon="solar:play-linear" width="20"></iconify-icon> START
+          </button>
+        </div>
+      </div>
+
+      <!-- Next Piece Panel Right -->
+      <aside class="panel next-panel glass-panel">
+        <span class="stat-label">NEXT</span>
+        <canvas id="next-canvas" width="120" height="120"></canvas>
+        
+        <div class="controls-hint hidden-mobile">
+          <h3 class="stat-label">CONTROLS</h3>
+          <ul class="key-list">
+            <li><kbd>←</kbd><kbd>→</kbd> Move</li>
+            <li><kbd>↑</kbd> / <kbd>X</kbd> Rotate</li>
+            <li><kbd>↓</kbd> Soft Drop</li>
+            <li><kbd>Space</kbd> Hard Drop</li>
+            <li><kbd>Z</kbd> Hold (not impl.)</li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- Mobile Virtual Controls -->
+    <div class="mobile-controls">
+      <div class="dpad">
+        <button class="ctrl-btn up" id="btn-rot" aria-label="Rotate">
+          <iconify-icon icon="solar:refresh-circle-linear" width="28"></iconify-icon>
+        </button>
+        <div class="dpad-row">
+          <button class="ctrl-btn left" id="btn-left" aria-label="Move Left">
+            <iconify-icon icon="solar:arrow-left-linear" width="28"></iconify-icon>
+          </button>
+          <button class="ctrl-btn right" id="btn-right" aria-label="Move Right">
+            <iconify-icon icon="solar:arrow-right-linear" width="28"></iconify-icon>
+          </button>
+        </div>
+        <button class="ctrl-btn down" id="btn-down" aria-label="Soft Drop">
+          <iconify-icon icon="solar:arrow-down-linear" width="28"></iconify-icon>
+        </button>
+      </div>
+      <div class="action-btn">
+        <button class="ctrl-btn drop" id="btn-drop" aria-label="Hard Drop">
+          <iconify-icon icon="solar:download-square-linear" width="32"></iconify-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
